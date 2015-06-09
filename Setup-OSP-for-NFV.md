@@ -61,3 +61,297 @@ docker pull docker.io/tonyli71/rhel7repos
 
 >docker run --privileged --name ipa-server -ti -e IPA_SERVER_IP=172.128.0.252 -e PASSWORD=redhat123 -v /var/lib/ipa-nfv-data:/data  --dns 8.8.8.8 -e FORWARDER=127.0.0.1 -e ETH0_IP=172.128.0.252 -e ETH0_GW=172.128.0.254 -h ipa.rhos.tli.redhat.com  ipa-server
 
+```
+OLD network info :
+eth0: flags=3<UP,BROADCAST>  mtu 1500
+        inet 172.128.0.4  netmask 255.255.255.0  broadcast 0.0.0.0
+        inet6 fe80::42:acff:fe80:4  prefixlen 64  scopeid 0x20<link>
+        ether 02:42:ac:80:00:04  txqueuelen 0  (Ethernet)
+        RX packets 2  bytes 132 (132.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 1  bytes 90 (90.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
+        inet 127.0.0.1  netmask 255.0.0.0
+        inet6 ::1  prefixlen 128  scopeid 0x10<host>
+        loop  txqueuelen 0  (Local Loopback)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+HOSTNAME_FQDN=ipa.rhos.tli.redhat.com
+HOSTNAME_OLD_IP=172.128.0.4
+OLD route info :
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+0.0.0.0         172.128.0.253   0.0.0.0         UG    0      0        0 eth0
+172.128.0.0     0.0.0.0         255.255.255.0   U     0      0        0 eth0
+NEW network info :
+eth0: flags=3<UP,BROADCAST>  mtu 1500
+        inet 172.128.0.252  netmask 255.255.255.0  broadcast 172.128.0.255
+        inet6 fe80::42:acff:fe80:4  prefixlen 64  scopeid 0x20<link>
+        ether 02:42:ac:80:00:04  txqueuelen 0  (Ethernet)
+        RX packets 2  bytes 132 (132.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 1  bytes 90 (90.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
+        inet 127.0.0.1  netmask 255.0.0.0
+        inet6 ::1  prefixlen 128  scopeid 0x10<host>
+        loop  txqueuelen 0  (Local Loopback)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+NEW network route info :
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+172.128.0.0     0.0.0.0         255.255.255.0   U     0      0        0 eth0
+NEW route info :
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+0.0.0.0         172.128.0.254   0.0.0.0         UG    0      0        0 eth0
+172.128.0.0     0.0.0.0         255.255.255.0   U     0      0        0 eth0
+
+The log file for this installation can be found in /var/log/ipaserver-install.log
+==============================================================================
+This program will set up the IPA Server.
+
+This includes:
+  * Configure a stand-alone CA (dogtag) for certificate management
+  * Configure the Network Time Daemon (ntpd)
+  * Create and configure an instance of Directory Server
+  * Create and configure a Kerberos Key Distribution Center (KDC)
+  * Configure Apache (httpd)
+  * Configure DNS (bind)
+
+Warning: skipping DNS resolution of host ipa.rhos.tli.redhat.com
+The domain name has been determined based on the host name.
+
+Using reverse zone(s) 0.128.172.in-addr.arpa.
+
+The IPA Master Server will be configured with:
+Hostname:       ipa.rhos.tli.redhat.com
+IP address(es): 172.128.0.252
+Domain name:    rhos.tli.redhat.com
+Realm name:     RHOS.TLI.REDHAT.COM
+
+BIND DNS server will be configured to serve IPA domain with:
+Forwarders:    No forwarders
+Reverse zone(s):  0.128.172.in-addr.arpa.
+
+Configuring NTP daemon (ntpd)
+  [1/4]: stopping ntpd
+  [2/4]: writing configuration
+  [3/4]: configuring ntpd to start on boot
+  [4/4]: starting ntpd
+Done configuring NTP daemon (ntpd).
+Configuring directory server (dirsrv): Estimated time 1 minute
+  [1/38]: creating directory server user
+  [2/38]: creating directory server instance
+  [3/38]: adding default schema
+  [4/38]: enabling memberof plugin
+  [5/38]: enabling winsync plugin
+  [6/38]: configuring replication version plugin
+  [7/38]: enabling IPA enrollment plugin
+  [8/38]: enabling ldapi
+  [9/38]: configuring uniqueness plugin
+  [10/38]: configuring uuid plugin
+  [11/38]: configuring modrdn plugin
+  [12/38]: configuring DNS plugin
+  [13/38]: enabling entryUSN plugin
+  [14/38]: configuring lockout plugin
+  [15/38]: creating indices
+  [16/38]: enabling referential integrity plugin
+  [17/38]: configuring certmap.conf
+  [18/38]: configure autobind for root
+  [19/38]: configure new location for managed entries
+  [20/38]: configure dirsrv ccache
+  [21/38]: enable SASL mapping fallback
+  [22/38]: restarting directory server
+  [23/38]: adding default layout
+  [24/38]: adding delegation layout
+  [25/38]: creating container for managed entries
+  [26/38]: configuring user private groups
+  [27/38]: configuring netgroups from hostgroups
+  [28/38]: creating default Sudo bind user
+  [29/38]: creating default Auto Member layout
+  [30/38]: adding range check plugin
+  [31/38]: creating default HBAC rule allow_all
+  [32/38]: initializing group membership
+  [33/38]: adding master entry
+  [34/38]: configuring Posix uid/gid generation
+  [35/38]: adding replication acis
+  [36/38]: enabling compatibility plugin
+  [37/38]: tuning directory server
+  [38/38]: configuring directory to start on boot
+Done configuring directory server (dirsrv).
+Configuring certificate server (pki-tomcatd): Estimated time 3 minutes 30 seconds
+  [1/27]: creating certificate server user
+  [2/27]: configuring certificate server instance
+  [3/27]: stopping certificate server instance to update CS.cfg
+  [4/27]: backing up CS.cfg
+  [5/27]: disabling nonces
+  [6/27]: set up CRL publishing
+  [7/27]: enable PKIX certificate path discovery and validation
+  [8/27]: starting certificate server instance
+  [9/27]: creating RA agent certificate database
+  [10/27]: importing CA chain to RA certificate database
+  [11/27]: fixing RA database permissions
+  [12/27]: setting up signing cert profile
+  [13/27]: set certificate subject base
+  [14/27]: enabling Subject Key Identifier
+  [15/27]: enabling Subject Alternative Name
+  [16/27]: enabling CRL and OCSP extensions for certificates
+  [17/27]: setting audit signing renewal to 2 years
+  [18/27]: configuring certificate server to start on boot
+  [19/27]: restarting certificate server
+  [20/27]: requesting RA certificate from CA
+  [21/27]: issuing RA agent certificate
+  [22/27]: adding RA agent as a trusted user
+  [23/27]: configure certmonger for renewals
+  [24/27]: configure certificate renewals
+  [25/27]: configure RA certificate renewal
+  [26/27]: configure Server-Cert certificate renewal
+  [27/27]: Configure HTTP to proxy connections
+Done configuring certificate server (pki-tomcatd).
+Configuring directory server (dirsrv): Estimated time 10 seconds
+  [1/3]: configuring ssl for ds instance
+  [2/3]: restarting directory server
+  [3/3]: adding CA certificate entry
+Done configuring directory server (dirsrv).
+Configuring Kerberos KDC (krb5kdc): Estimated time 30 seconds
+  [1/10]: adding sasl mappings to the directory
+  [2/10]: adding kerberos container to the directory
+  [3/10]: configuring KDC
+  [4/10]: initialize kerberos container
+WARNING: Your system is running out of entropy, you may experience long delays
+  [5/10]: adding default ACIs
+  [6/10]: creating a keytab for the directory
+  [7/10]: creating a keytab for the machine
+  [8/10]: adding the password extension to the directory
+  [9/10]: starting the KDC
+  [10/10]: configuring KDC to start on boot
+Done configuring Kerberos KDC (krb5kdc).
+Configuring kadmin
+  [1/2]: starting kadmin 
+  [2/2]: configuring kadmin to start on boot
+Done configuring kadmin.
+Configuring ipa_memcached
+  [1/2]: starting ipa_memcached 
+  [2/2]: configuring ipa_memcached to start on boot
+Done configuring ipa_memcached.
+Configuring ipa-otpd
+  [1/2]: starting ipa-otpd 
+  [2/2]: configuring ipa-otpd to start on boot
+Done configuring ipa-otpd.
+Configuring the web interface (httpd): Estimated time 1 minute
+  [1/16]: setting mod_nss port to 443
+  [2/16]: setting mod_nss protocol list to TLSv1.0 - TLSv1.1
+  [3/16]: setting mod_nss password file
+  [4/16]: enabling mod_nss renegotiate
+  [5/16]: adding URL rewriting rules
+  [6/16]: configuring httpd
+  [7/16]: configure certmonger for renewals
+  [8/16]: setting up ssl
+  [9/16]: importing CA certificates from LDAP
+  [10/16]: setting up browser autoconfig
+  [11/16]: publish CA cert
+  [12/16]: creating a keytab for httpd
+  [13/16]: clean up any existing httpd ccache
+  [14/16]: configuring SELinux for httpd
+  [15/16]: restarting httpd
+  [16/16]: configuring httpd to start on boot
+Done configuring the web interface (httpd).
+Applying LDAP updates
+Restarting Directory server to apply updates
+  [1/2]: stopping directory server
+  [2/2]: starting directory server
+Done.
+Restarting the directory server
+Restarting the KDC
+Restarting the certificate server
+Configuring DNS (named)
+  [1/12]: generating rndc key file
+WARNING: Your system is running out of entropy, you may experience long delays
+  [2/12]: adding DNS container
+  [3/12]: setting up our zone
+  [4/12]: setting up reverse zone
+  [5/12]: setting up our own record
+  [6/12]: setting up records for other masters
+  [7/12]: adding NS record to the zones
+  [8/12]: setting up CA record
+  [9/12]: setting up kerberos principal
+  [10/12]: setting up named.conf
+  [11/12]: configuring named to start on boot
+  [12/12]: changing resolv.conf to point to ourselves
+Done configuring DNS (named).
+Restarting named
+
+Global DNS configuration in LDAP server is empty
+You can use 'dnsconfig-mod' command to set global DNS options that
+would override settings in local named.conf files
+
+Restarting the web server
+==============================================================================
+Setup complete
+
+Next steps:
+	1. You must make sure these network ports are open:
+		TCP Ports:
+		  * 80, 443: HTTP/HTTPS
+		  * 389, 636: LDAP/LDAPS
+		  * 88, 464: kerberos
+		  * 53: bind
+		UDP Ports:
+		  * 88, 464: kerberos
+		  * 53: bind
+		  * 123: ntp
+
+	2. You can now obtain a kerberos ticket using the command: 'kinit admin'
+	   This ticket will allow you to use the IPA tools (e.g., ipa user-add)
+	   and the web user interface.
+
+Be sure to back up the CA certificate stored in /root/cacert.p12
+This file is required to create replicas. The password for this
+file is the Directory Manager password
+IPA server configured.
+Generating SSH2 RSA host key:                              [  OK  ]
+Generating SSH2 ECDSA host key:                            [  OK  ]
+Generating SSH2 ED25519 host key:                          [  OK  ]
+Starting interactive shell.
+[root@ipa /]# passwd 
+Changing password for user root.
+New password: 
+BAD PASSWORD: The password is shorter than 8 characters
+Retype new password: 
+passwd: all authentication tokens updated successfully.
+[root@ipa /]# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN 
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+8: eth0: <BROADCAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP 
+    link/ether 02:42:ac:80:00:04 brd ff:ff:ff:ff:ff:ff
+    inet 172.128.0.252/24 brd 172.128.0.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::42:acff:fe80:4/64 scope link 
+       valid_lft forever preferred_lft forever
+[root@ipa /]# 
+[root@ipa /]# ping 172.128.0.254
+PING 172.128.0.254 (172.128.0.254) 56(84) bytes of data.
+64 bytes from 172.128.0.254: icmp_seq=1 ttl=64 time=0.109 ms
+64 bytes from 172.128.0.254: icmp_seq=2 ttl=64 time=0.150 ms
+64 bytes from 172.128.0.254: icmp_seq=3 ttl=64 time=0.161 ms
+^C
+--- 172.128.0.254 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 1999ms
+rtt min/avg/max/mdev = 0.109/0.140/0.161/0.022 ms
+[root@ipa /]# 
+```
