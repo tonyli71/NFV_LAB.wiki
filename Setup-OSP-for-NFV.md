@@ -367,3 +367,11 @@ PING 172.128.0.254 (172.128.0.254) 56(84) bytes of data.
 rtt min/avg/max/mdev = 0.109/0.140/0.161/0.022 ms
 [root@ipa /]# 
 ```
+
+设置您的域名服务器  /etc/resolv.conf 
+指向IPA的IP地址172.128.0.252
+
+```
+nameserver 172.128.0.252
+```
+用浏览器
