@@ -1,6 +1,39 @@
 #第一步：安装Atomic0 容器主机
 
-172.128.0.253 atomic0
+172.128.0.253 atomic0 是您的第一台主容器
+
+配置网络环境：
+####vim /etc/sysconfig/network-scripts/ifcfg-docker0 
+DEVICE=docker0
+TYPE=Bridge
+BOOTPROTO=none
+IPADDR0=172.128.0.253
+PREFIX0=24
+GATEWAY0=172.128.0.254
+ONBOOT=yes
+BOOTPROTO=none
+DNS1=172.128.0.252
+DNS2=8.8.8.8
+DEFROUTE=yes
+PEERDNS=yes
+PEERROUTES=yes
+IPV4_FAILURE_FATAL=no
+IPV6INIT=yes
+IPV6_AUTOCONF=yes
+IPV6_DEFROUTE=yes
+IPV6_PEERDNS=yes
+IPV6_PEERROUTES=yes
+IPV6_FAILURE_FATAL=no
+NAME=docker0
+
+####vim /etc/sysconfig/network-scripts/ifcfg-eth0    
+TYPE=Ethernet
+BOOTPROTO=none
+NM_CONTROLLED=no
+BRIDGE=docker0
+ONBOOT=yes
+NAME=eth0
+DEVICE=eth0
 
 从已有容器中保存docker镜像
 docker save -o ipa-server
