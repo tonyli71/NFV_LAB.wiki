@@ -61,6 +61,8 @@ docker pull docker.io/tonyli71/rhel7repos
 
 >docker run --privileged --name ipa-server -ti -e IPA_SERVER_IP=172.128.0.252 -e PASSWORD=redhat123 -v /var/lib/ipa-nfv-data:/data  --dns 8.8.8.8 -e FORWARDER=127.0.0.1 -e ETH0_IP=172.128.0.252 -e ETH0_GW=172.128.0.254 -h ipa.rhos.tli.redhat.com  ipa-server
 
+您将得到类似以下输出
+
 ```
 OLD network info :
 eth0: flags=3<UP,BROADCAST>  mtu 1500
@@ -324,12 +326,22 @@ Generating SSH2 RSA host key:                              [  OK  ]
 Generating SSH2 ECDSA host key:                            [  OK  ]
 Generating SSH2 ED25519 host key:                          [  OK  ]
 Starting interactive shell.
+```
+
+设置您的容器ssh登陆的密码以便将来用ssh 172.128.0.252 进行IPA的管理工作
+
+```
 [root@ipa /]# passwd 
 Changing password for user root.
 New password: 
 BAD PASSWORD: The password is shorter than 8 characters
 Retype new password: 
 passwd: all authentication tokens updated successfully.
+```
+
+验证容器内的IP是否能与外界进行通信
+
+```
 [root@ipa /]# ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN 
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
