@@ -374,4 +374,71 @@ rtt min/avg/max/mdev = 0.109/0.140/0.161/0.022 ms
 ```
 nameserver 172.128.0.252
 ```
-用浏览器
+用浏览器访问您的IPA省份认证服务器
+
+
+##开启安装源服务容器
+
+docker run --privileged -ti -h rhel7repos.nfv.redhat.huawei.com -p 81:80 --name=rhel7repos rhel7repos
+
+#第三步：安装ospinstaller
+
+编辑  /etc/yum.repos.d/local.repo 设置本地安装源
+
+```
+[lrhel-7-server-rpms]
+name=lrhel-7-server-rpms
+baseurl=http://rhel7repos.nfv.redhat.huawei.com:81/repos/rhel-7-server-rpms/
+gpgcheck=0
+enabled=1
+
+[lrhel-7-server-openstack-6.0-rpms]
+name=lrhel-7-server-openstack-6.0-rpms
+baseurl=http://rhel7repos.nfv.redhat.huawei.com:81/repos/rhel-7-server-openstack-6.0-rpms/
+gpgcheck=0
+enabled=1
+
+[lrhel-7-server-openstack-6.0-installer-rpms]
+name=lrhel-7-server-openstack-6.0-installer-rpms
+baseurl=http://rhel7repos.nfv.redhat.huawei.com:81/repos/rhel-7-server-openstack-6.0-installer-rpms/
+gpgcheck=0
+enabled=1
+
+```
+
+编辑 /etc/hostname
+
+```
+ospinstaller.nfv.redhat.huawei.com
+```
+
+编辑 /etc/sysconfig/network-scripts/ifcfg-eth0 
+
+```
+TYPE=Ethernet
+BOOTPROTO=static
+DEFROUTE=yes
+PEERDNS=yes
+PEERROUTES=yes
+IPV4_FAILURE_FATAL=no
+IPV6INIT=yes
+IPV6_AUTOCONF=yes
+IPV6_DEFROUTE=yes
+IPV6_PEERDNS=yes
+IPV6_PEERROUTES=yes
+IPV6_FAILURE_FATAL=no
+NAME=eth0
+UUID=7958636f-de67-4813-b47b-5b87c12c1b3a
+IPADDR0=172.25.22.251
+PREFIX0=24
+GATEWAY0=172.25.22.254
+DNS1=172.25.22.252
+DNS2=8.8.8.8
+DEVICE=eth0
+ONBOOT=yes
+```
+
+####yum install -y deltarpm yum-utils
+
+####yum install -y ipa-client ipa-admintools dbus perl perl-Data-Dumper xinetd postgresql puppet rhel-osp-installer openssh-server
+
