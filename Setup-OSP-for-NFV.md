@@ -732,6 +732,7 @@ vim /etc/puppet/puppet.conf
 ####/sbin/chkconfig --level 345 puppet on
 
 ####puppet agent -tv
+
 ```
 Info: Caching certificate for ca
 Info: csr_attributes file loading from /etc/puppet/csr_attributes.yaml
@@ -740,9 +741,11 @@ Info: Certificate Request fingerprint (SHA256): BD:5C:E0:E8:F6:44:02:25:D7:F7:16
 Info: Caching certificate for ca
 Exiting; no certificate found and waitforcert is disabled
 ```
+
 在Master端
 
 #### puppet cert list
+
 ```
   "compute1.nfv.redhat.huawei.com" (SHA256) BD:5C:E0:E8:F6:44:02:25:D7:F7:16:77:F9:D0:3D:5B:5A:1B:D4:04:5F:94:EC:3D:A3:11:CA:FC:6E:93:97:06
 ```
