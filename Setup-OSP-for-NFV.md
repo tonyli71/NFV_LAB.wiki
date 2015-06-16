@@ -631,7 +631,9 @@ cd / 要换到没有.pp 的目录执行rhel-osp-installer
 
 #第四步：安装controller1
 
-qemu-img create -f qcow2 controller1.img 80G
+宿主机（host1）中
+
+####qemu-img create -f qcow2 controller1.img 80G
 
 安装配置虚拟机
 
@@ -757,3 +759,59 @@ Exiting; no certificate found and waitforcert is disabled
 Notice: Signed certificate request for compute1.nfv.redhat.huawei.com
 Notice: Removing file Puppet::SSL::CertificateRequest compute1.nfv.redhat.huawei.com at '/var/lib/puppet/ssl/ca/requests/compute1.nfv.redhat.huawei.com.pem'
 ```
+
+ipa dnsrecord-add 22.25.172.in-addr.arpa 243 --ptr-rec=compute1.nfv.redhat.huawei.com.
+
+#第五步：安装controller2
+
+采用与第四步相同的方法在另一宿主机（host1）中建立新的controller2
+
+#第六步：安装controller3
+
+采用与第四步相同的方法在另一宿主机（host2）中建立新的controller3
+
+#第七步：安装ceph1
+
+采用与第四步相同的方法在宿主机（host0）中建立ceph1
+
+#第八步：安装ceph2
+
+采用与第四步相同的方法在宿主机（host1）中建立ceph2
+
+#第九步：安装ceph3
+
+采用与第四步相同的方法在宿主机（host2）中建立ceph3
+
+#第十步：安装compute1
+
+采用与第四步相同的方法安装，只是把虚拟机换成物理机而已。
+
+#第十一步：安装compute2
+
+采用与第四步相同的方法安装，只是把虚拟机换成物理机而已。
+
+#第十二步：安装compute3
+
+采用与第四步相同的方法安装，只是把虚拟机换成物理机而已。
+
+#第十三步：安装compute4
+
+采用与第四步相同的方法安装，只是把虚拟机换成物理机而已。
+
+#第十四步：在ospInstaller内分派相应的虚拟机和物理机角色
+
+到了着一步，我们已经在ospInstaller登记了以下十个目标,分别对它们进行主机组指定。
+
+controller1   ==> 
+controller2   ==>
+controller3   ==>
+ceph1         ==>
+ceph2         ==>
+ceph3         ==>
+compute1      ==>
+compute2      ==>
+compute3      ==>
+compute4      ==>
+
+#第十五步：验证测试
+
