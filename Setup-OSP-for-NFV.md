@@ -803,15 +803,25 @@ ipa dnsrecord-add 22.25.172.in-addr.arpa 243 --ptr-rec=compute1.nfv.redhat.huawe
 到了着一步，我们已经在ospInstaller登记了以下十个目标,分别对它们进行主机组指定。
 
 controller1   ==> 
+
 controller2   ==>
+
 controller3   ==>
+
 ceph1         ==>
+
 ceph2         ==>
+
 ceph3         ==>
+
 compute1      ==>
+
 compute2      ==>
+
 compute3      ==>
+
 compute4      ==>
+
 
 #第十五步：验证测试
 
