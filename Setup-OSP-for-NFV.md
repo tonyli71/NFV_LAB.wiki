@@ -668,6 +668,7 @@ DNS1=172.25.22.252
 DNS2=8.8.8.8
 DEVICE=eth0
 ONBOOT=yes
+```
 
 ###yum -y update
 
